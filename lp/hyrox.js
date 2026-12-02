@@ -21,7 +21,7 @@
   var course=document.getElementById('course-list'),laps=course?[].slice.call(course.querySelectorAll('.lap')):[];
 
   if(anim&&'IntersectionObserver' in window){
-    var groups=['.sec-head','.lead','.eq>*','.what-body p','.loop-steps li','.total','.note','.more','.col','.club-txt>*','.cap','.slot','.runblock','.sx','.gear-list','.dv>div','.steps li','.jp>div','.next a','.faq details','.cta .wrap>*'];
+    var groups=['.sec-head','.lead','.eq>*','.what-body p','.loop-steps li','.total','.note','.more','.col','.club-txt>*','.cap','.slot','.runblock','.sx','.gear-list','.dv>div','.steps li','.jp>div','.nextbig','.nextsub','.faq details','.cta .wrap>*'];
     document.querySelectorAll(groups.join(',')).forEach(function(el){
       el.classList.add('rv');
       var i=0,p=el.previousElementSibling;while(p&&i<6){if(p.classList.contains('rv'))i++;p=p.previousElementSibling}
