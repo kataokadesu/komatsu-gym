@@ -4,245 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HYROXとは｜きん肉こまつ（大阪・堺のHYROX公式認定ジム）</title>
-<meta name="description" content="HYROX（ハイロックス）は、1kmのランニングと8種目のワークアウトをくり返す屋内フィットネスレース。レースの流れ、部門、きん肉こまつのHYROXトレーニングを紹介します。">
+<meta name="description" content="HYROX（ハイロックス）は、1kmのランニングと筋トレ種目を8回くり返してタイムを競う屋内レース。どんな競技か、会場での流れ、8種目、部門を、きん肉こまつがわかりやすく紹介します。">
 <link rel="icon" href="logo-black.png">
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("js")</script>
-<style>
-  /* 色・書体・ヘッダー・のれん・ボタンなどの土台は index.html と同じ値にそろえる */
-  :root{
-    --ink:#0a0a0a; --paper:#fff; --smoke:#f4f4f5; --line:#e4e4e7; --muted:#71717a;
-    --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
-    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
-  img{max-width:100%;display:block}
-  .nb{display:inline-block}
-  a{color:inherit}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-
-  /* ヘッダー */
-  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);transition:background .35s ease,color .35s ease}
-  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,1))}
-  header.top{background:transparent;backdrop-filter:none;color:var(--paper)}
-  header.top::after{opacity:0}
-  header.top .hd-cta{background:var(--paper);color:var(--ink)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.12em}
-  .brand .lg{position:relative;width:34px;height:34px;flex:0 0 34px}
-  .brand .lg img{position:absolute;inset:0;width:34px;height:34px;transition:opacity .35s ease}
-  .brand .lg .lw{opacity:0}
-  header.top .brand .lg .lw{opacity:1}
-  header.top .brand .lg .lb{opacity:0}
-  header nav{display:flex;gap:22px;font-size:13px;font-weight:700;letter-spacing:.06em}
-  header nav a{text-decoration:none}
-  header nav a:hover{text-decoration:underline}
-  .hd-cta{background:var(--ink);color:var(--paper);text-decoration:none;font-size:13px;font-weight:700;padding:9px 16px;border-radius:9px;transition:background .35s ease,color .35s ease}
-  @media(max-width:900px){header nav{gap:14px}}
-  @media(max-width:760px){header nav{display:none}}
-
-  /* ボタン */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:15px 26px;border-radius:11px;border:1.5px solid var(--ink);transition:transform .1s,background .25s ease,color .25s ease}
-  .btn:active{transform:scale(.98)}
-  .btn.solid{background:var(--ink);color:var(--paper)}
-  .btn.ghost{background:var(--paper);color:var(--ink)}
-  @media(hover:hover){
-    .btn.solid:hover{background:var(--paper);color:var(--ink)}
-    .btn.ghost:hover{background:var(--ink);color:var(--paper)}
-  }
-  .txt-link{font-weight:700;font-size:14px;letter-spacing:.06em;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;padding:10px 2px;white-space:nowrap}
-  @media(hover:hover){.txt-link:hover{text-decoration-thickness:2px}}
-
-  /* ヒーロー: 2階の写真を全面に敷き、見出しは縦に組む */
-  .hero{position:relative;display:flex;align-items:stretch;min-height:min(100svh,900px);padding:96px 0 44px;background:var(--ink);color:var(--paper);overflow:hidden}
-  .hero-bg{position:absolute;inset:0}
-  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(10,10,10,.5) 0%,rgba(10,10,10,.2) 34%,rgba(10,10,10,0) 60%),linear-gradient(180deg,rgba(10,10,10,.66) 0%,rgba(10,10,10,.42) 32%,rgba(10,10,10,.55) 58%,rgba(10,10,10,.96) 90%)}
-  .hero .wrap{position:relative;width:100%;display:grid;grid-template-rows:1fr auto;row-gap:24px}
-  .hero-top{display:flex;justify-content:space-between;align-items:flex-start}
-  .crumb{font-size:13px;font-weight:700;letter-spacing:.08em;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:3px}
-  .hero h1{writing-mode:vertical-rl;font-family:var(--serif);font-weight:600;font-size:clamp(36px,min(6vw,7svh),76px);line-height:1.55;letter-spacing:.14em;white-space:nowrap}
-  .ln{display:block;overflow:hidden}
-  .ln>span{display:block}
-  .hero h1 .ln+.ln{padding-top:1.4em}
-  .hero-foot{display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:center;border-top:1px solid rgba(255,255,255,.4);padding-top:22px}
-  .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:36px}
-  .facts>div+div{border-left:1px solid rgba(255,255,255,.3);padding-left:36px}
-  .facts dt{font-size:11px;font-weight:700;letter-spacing:.3em;color:rgba(255,255,255,.62)}
-  .facts dd{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.08em;line-height:1.5;margin-top:4px}
-  .facts dd small{display:block;font-family:var(--sans);font-weight:500;font-size:12.5px;letter-spacing:.04em;color:rgba(255,255,255,.78)}
-  .hero .btn.solid{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-  @media(hover:hover){.hero .btn.solid:hover{background:transparent;color:var(--paper)}}
-  html.js .hero-bg img{transform:scale(1.16)}
-  html.js.go .hero-bg img{transform:scale(1);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
-  html.js .hero .ln>span{transform:translateY(-104%)}
-  html.js.go .hero .ln>span{transform:none;transition:transform 1.2s cubic-bezier(.2,.8,.2,1) .2s}
-  html.js.go .hero .ln+.ln>span{transition-delay:.4s}
-  html.js .hero .fx{opacity:0;transform:translateY(14px)}
-  html.js.go .hero .fx{opacity:1;transform:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.6s + var(--i,0)*.12s)}
-  @keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-  @media(max-width:1000px){.hero-foot{grid-template-columns:1fr;row-gap:22px}}
-  @media(max-width:760px){
-    .hero{min-height:100svh;padding:88px 0 36px}
-    .hero-bg::after{background:linear-gradient(180deg,rgba(10,10,10,.66) 0%,rgba(10,10,10,.42) 26%,rgba(10,10,10,.6) 46%,rgba(10,10,10,.94) 64%,rgba(10,10,10,.97) 100%)}
-    .hero h1{font-size:clamp(32px,9.6vw,44px)}
-    .hero-foot{padding-top:6px;row-gap:20px}
-    .facts{grid-template-columns:1fr}
-    .facts>div{display:grid;grid-template-columns:6.2em 1fr;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.2)}
-    .facts>div+div{border-left:0;padding-left:0}
-    .facts dd{margin-top:0;font-size:16px}
-    .facts dd small{display:inline;margin-left:.8em}
-    .hero-foot .btn{width:100%}
-  }
-
-  /* セクション共通 */
-  section{padding:84px 0}
-  section[id]{scroll-margin-top:56px}
-  section.alt{background:var(--smoke)}
-  section.dark{background:var(--ink);color:var(--paper)}
-  .sec-head{display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:start;margin-bottom:44px}
-  .sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(25px,3.8vw,38px);letter-spacing:.06em;line-height:1.5;align-self:center}
-  .nr{position:relative;display:block;writing-mode:vertical-rl;font-family:var(--serif);font-weight:600;font-size:15px;line-height:1;letter-spacing:.32em;background:var(--ink);color:var(--paper);padding:15px 10px 24px;margin-top:4px;transform-origin:50% 0;white-space:nowrap}
-  .nr::before{content:"";position:absolute;left:-7px;right:-7px;top:-4px;height:4px;border-radius:2px;background:var(--ink)}
-  .nr::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:16px;margin-left:-1px;background:var(--paper)}
-  section.dark .nr{background:var(--paper);color:var(--ink)}
-  section.dark .nr::before{background:var(--paper)}
-  section.dark .nr::after{background:var(--ink)}
-  html.js .sec-head.in .nr{animation:sway 1.6s ease-out both}
-  @keyframes sway{0%{transform:rotate(10deg)}28%{transform:rotate(-6.5deg)}52%{transform:rotate(3.8deg)}74%{transform:rotate(-1.6deg)}100%{transform:none}}
-  .note{font-size:12.5px;color:var(--muted);margin-top:16px}
-  section.dark .note{color:#a1a1aa}
-  @media(max-width:760px){section{padding:60px 0}}
-
-  html.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*80ms)}
-  html.js .rv.in{opacity:1;transform:none}
-  .ph{position:relative;overflow:hidden;border-radius:16px;margin:0}
-  .ph img{width:100%;height:100%;object-fit:cover}
-  html.js .ph img{clip-path:inset(0 0 100% 0);transform:translate3d(0,var(--py,0px),0) scale(1.14);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--d,0)*120ms)}
-  html.js .ph.in img{clip-path:inset(0)}
-
-  /* HYROXとは */
-  .what{display:grid;grid-template-columns:6fr 5fr;column-gap:64px;align-items:start}
-  .what-big{font-family:var(--serif);font-weight:600;font-size:clamp(22px,3vw,34px);line-height:1.8;letter-spacing:.08em}
-  .what-body p{font-size:15.5px;line-height:2;color:#3f3f46}
-  .what-body p+p{margin-top:1.2em}
-  .jp{margin-top:56px;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr)}
-  .jp>div{padding:20px 24px 0 0}
-  .jp>div+div{border-left:1px solid var(--line);padding-left:24px}
-  .jp dt{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
-  .jp dd{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.06em;line-height:1.5;margin-top:4px}
-  .jp dd small{display:block;font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.02em;color:#3f3f46;margin-top:4px}
-  @media(max-width:760px){
-    .what{grid-template-columns:1fr;row-gap:22px}
-    .jp{grid-template-columns:1fr;margin-top:40px}
-    .jp>div{padding:16px 0}
-    .jp>div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}
-  }
-
-  /* レースの流れ: 左のレールが、読み進めた分だけ満ちていく */
-  .course{position:relative;list-style:none;padding-left:64px;--cp:1}
-  .course::before{content:"";position:absolute;left:21px;top:6px;bottom:6px;width:2px;background:rgba(255,255,255,.22)}
-  .course::after{content:"";position:absolute;left:21px;top:6px;bottom:6px;width:2px;background:var(--paper);transform-origin:50% 0;transform:scaleY(var(--cp))}
-  .lap+.lap{margin-top:8px}
-  .run{position:relative;display:flex;align-items:center;gap:14px;padding:16px 0;font-size:13px;font-weight:700;letter-spacing:.2em;color:#a1a1aa}
-  .run::before{content:"";position:absolute;left:-49px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--ink);border:2px solid rgba(255,255,255,.5);z-index:1}
-  .run b{font-family:var(--serif);font-size:18px;letter-spacing:.08em;color:var(--paper)}
-  .run i{flex:1;height:0;border-top:2px dashed rgba(255,255,255,.3)}
-  .st{position:relative;display:grid;grid-template-columns:15.5em 1fr auto;column-gap:28px;align-items:center;border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:20px 24px;transition:border-color .4s ease,background .4s ease}
-  .st .sn{position:absolute;left:-64px;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:20px;line-height:1;z-index:1;background:var(--paper);color:var(--ink);border:2px solid var(--paper);transition:background .4s ease,color .4s ease,border-color .4s ease}
-  .st h3{font-size:18px;letter-spacing:.04em;line-height:1.4}
-  .st h3 small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;color:#a1a1aa;margin-top:2px}
-  .st p{font-size:14px;color:#d4d4d8}
-  .st .amt{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.4vw,38px);line-height:1;letter-spacing:.02em;white-space:nowrap}
-  .st .amt small{font-size:.5em;margin-left:2px}
-  .lap.pass .st{border-color:var(--paper)}
-  html.js .lap:not(.pass) .st .sn{background:var(--ink);color:#a1a1aa;border-color:rgba(255,255,255,.4)}
-  .total{margin-top:36px;padding-left:64px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.8vw,28px);letter-spacing:.08em}
-  .total small{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.2em;color:#a1a1aa}
-  @media(max-width:760px){
-    .course{padding-left:46px}
-    .course::before,.course::after{left:15px}
-    .run::before{left:-35px}
-    .st{grid-template-columns:1fr auto;row-gap:8px;padding:16px 16px}
-    .st .sn{left:-46px;width:32px;height:32px;margin-top:-16px;font-size:16px}
-    .st p{grid-column:1/-1;grid-row:2}
-    .st .amt{grid-column:2;grid-row:1}
-    .total{padding-left:46px}
-  }
-
-  /* 部門 */
-  .divs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
-  .div{border-top:2px solid var(--ink);padding-top:18px}
-  .div .ppl{font-family:var(--serif);font-weight:600;font-size:clamp(48px,6vw,72px);line-height:1;letter-spacing:.02em}
-  .div .ppl small{font-size:.34em;margin-left:4px;letter-spacing:.1em}
-  .div h3{font-size:18px;margin:14px 0 6px;letter-spacing:.04em}
-  .div h3 small{font-size:12px;font-weight:700;color:var(--muted);margin-left:8px;letter-spacing:.06em}
-  .div p{font-size:14.5px;color:#3f3f46}
-  @media(max-width:760px){.divs{grid-template-columns:1fr;gap:28px}}
-
-  /* きん肉こまつで */
-  .club{display:grid;grid-template-columns:7fr 5fr;gap:44px;align-items:start}
-  .club-main .ph{aspect-ratio:4/3}
-  .cap{font-size:12.5px;color:var(--muted);padding:10px 2px 0}
-  .smalls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-  .smalls .ph{aspect-ratio:4/3}
-  .badge{display:inline-block;background:var(--ink);color:var(--paper);font-size:12px;font-weight:900;letter-spacing:.12em;padding:6px 12px;border-radius:6px}
-  .club-txt h3{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.4vw,26px);line-height:1.7;letter-spacing:.07em;margin:16px 0 12px}
-  .club-txt p{font-size:14.5px;color:#3f3f46}
-  .rows{margin-top:24px;border-top:2px solid var(--ink)}
-  .rows>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
-  .rows b{font-size:15px}
-  .rows b small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
-  .rows span{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.02em;white-space:nowrap}
-  .rows span small{font-size:.6em;margin-left:2px}
-  .club-txt .txt-link{display:inline-block;margin-top:14px}
-  @media(max-width:760px){.club{grid-template-columns:1fr;gap:28px}}
-
-  /* 会員さまの大会写真（写真が入るまで、本番ではセクションごと出さない） */
-  .race-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .race-grid .ph{aspect-ratio:4/3}
-  .race-grid .ph:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
-  .race-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;font-size:12.5px;font-weight:700;background:linear-gradient(180deg,rgba(10,10,10,0),rgba(10,10,10,.8))}
-  .slot{display:grid;place-items:center;text-align:center;border:1.5px dashed rgba(255,255,255,.45);border-radius:16px;aspect-ratio:4/3;padding:12px;font-size:13px;font-weight:700;line-height:1.6;color:#a1a1aa}
-  .slot:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
-  @media(max-width:640px){.race-grid{grid-template-columns:1fr 1fr;gap:8px}}
-
-  /* FAQ */
-  .faq details{border-bottom:1.5px solid var(--ink);padding:18px 0}
-  .faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
-  .faq summary::after{content:"＋";font-weight:900;transition:transform .3s ease}
-  .faq details[open] summary::after{content:"－";transform:rotate(180deg)}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq details p{margin-top:10px;font-size:14px;color:#3f3f46}
-  html.js .faq details[open] p{animation:fadeup .4s ease both}
-
-  /* CTA */
-  .cta{text-align:center}
-  .cta img{width:84px;height:84px;margin:0 auto 18px}
-  .cta h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,4vw,36px);letter-spacing:.06em;line-height:1.5}
-  .cta p{color:#d4d4d8;margin:12px 0 28px}
-  .cta-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-  .cta .btn.solid{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-  .cta .btn.ghost{background:transparent;color:var(--paper);border-color:var(--paper)}
-  @media(hover:hover){
-    .cta .btn.solid:hover{background:transparent;color:var(--paper)}
-    .cta .btn.ghost:hover{background:var(--paper);color:var(--ink)}
-  }
-  footer{border-top:2px solid var(--ink);padding:28px 0;font-size:12px;color:var(--muted)}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
-  /* スマホ下部固定ボタン */
-  .sticky-cta{display:none}
-  @media(max-width:760px){
-    .sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:8px}
-    html.js .sticky-cta{transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-    html.js .sticky-cta.show{transform:none}
-    .sticky-cta .btn{flex:1;padding:13px 10px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
-    footer{padding-bottom:90px}
-    .cta-btns .btn{flex:1 1 100%}
-  }
-</style>
+<link rel="stylesheet" href="hyrox.css">
 </head>
 <body>
 
@@ -250,11 +15,9 @@
   <div class="wrap">
     <a class="brand" href="./"><span class="lg"><img class="lb" src="logo-black.png" alt=""><img class="lw" src="logo-white.png" alt=""></span>きん肉こまつ</a>
     <nav>
-      <a href="#what">HYROXとは</a>
-      <a href="#course">レースの流れ</a>
-      <a href="#division">部門</a>
-      <a href="#club">きん肉こまつで</a>
-      <a href="#race" class="race-link" hidden>大会写真</a>
+      <a href="hyrox.html" aria-current="page">HYROXとは</a>
+      <a href="hyrox-stations.html">8種目を知る</a>
+      <a href="hyrox-entry.html">部門と出場まで</a>
       <a href="./#price">料金</a>
     </nav>
     <a class="hd-cta" href="https://kataokadesu.github.io/komatsu-gym/?taiken">はじめての方</a>
@@ -270,35 +33,54 @@
       <h1><span class="ln"><span>走って、鍛えて、</span></span><span class="ln"><span>また走る。</span></span></h1>
     </div>
     <div class="hero-foot">
-      <dl class="facts fx" style="--i:1">
-        <div><dt>ラン</dt><dd>1km × 8本</dd></div>
-        <div><dt>ワークアウト</dt><dd>8種目</dd></div>
-        <div><dt>きん肉こまつ</dt><dd>HYROX<small>公式認定ジム</small></dd></div>
-      </dl>
-      <a class="btn solid fx" style="--i:2" href="#club">きん肉こまつのHYROXトレーニング</a>
+      <p class="hero-lead fx" style="--i:1"><small>HYROX（ハイロックス）とは</small><span class="nb">ランニングと筋トレを</span><span class="nb">組み合わせた、</span><span class="nb">屋内のレースです。</span></p>
+      <a class="btn solid fx" style="--i:2" href="#what">どんな競技か見る</a>
     </div>
   </div>
 </section>
+<nav class="tabs" aria-label="HYROXのページ"><div class="wrap"><a href="hyrox.html" aria-current="page"><b>HYROXとは</b><small>どんな競技か</small></a><a href="hyrox-stations.html"><b>8種目を知る</b><small>動きと使う部位</small></a><a href="hyrox-entry.html"><b>部門と出場まで</b><small>誰と出るか・条件</small></a></div></nav>
 
-<!-- HYROXとは -->
+<!-- ひとことで言うと -->
 <section id="what">
   <div class="wrap">
     <div class="sec-head">
       <div class="nr">とは</div>
-      <h2><span class="nb">HYROX（ハイロックス）</span><span class="nb">とは</span></h2>
+      <h2><span class="nb">ひとことで言うと、</span><span class="nb">走る＋筋トレのレース。</span></h2>
     </div>
-    <div class="what">
-      <p class="what-big"><span class="nb">ランニングと</span><span class="nb">筋力トレーニングを</span><span class="nb">組み合わせた、</span><span class="nb">屋内のフィットネスレース。</span></p>
-      <div class="what-body">
-        <p>2017年にドイツで始まり、いまは世界各地で開かれています。内容は世界共通。1kmのランニングと1種目のワークアウトを、8回くり返します。</p>
-        <p>どの会場でも同じ内容なので、自分のタイムを前回の自分や、世界中の参加者と比べられます。特別な技術がいらない動きで組まれていて、運動経験を問わず挑戦しやすいのも特徴です。</p>
+    <div class="eq">
+      <div class="t"><small>走る</small><b>1km<i>×</i>8<i>本</i></b><span>合計8kmのランニング</span></div>
+      <div class="op" aria-hidden="true">＋</div>
+      <div class="t"><small>鍛える</small><b>8<i>種目</i></b><span>ジムでおなじみの動きが中心</span></div>
+      <div class="op" aria-hidden="true">＝</div>
+      <div class="t sum"><small>HYROX</small><b>タイムを競う</b><span>ゴールまでの速さで順位が決まる</span></div>
+    </div>
+    <div class="what-body">
+      <p>1km走ったら、筋トレ種目を1つ。これを8回くり返して、ゴールまでのタイムを競います。会場は大きな屋内ホールです。</p>
+      <p>種目の順番も距離も、世界中どの大会でも同じ。だから自分のタイムを、前回の自分や世界中の参加者と比べられます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 会場での動き -->
+<section class="alt" id="loop">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="nr">会場</div>
+      <h2><span class="nb">会場では、</span><span class="nb">この3つを</span><span class="nb">くり返します。</span></h2>
+    </div>
+    <div class="loop">
+      <div class="cycle" aria-hidden="true">
+        <div class="mid"><b><i>×</i>8</b><span>8回くり返す</span></div>
+        <div class="node n1">走る<small>1km</small></div>
+        <div class="node n2">切り替える<small>ロックスゾーン</small></div>
+        <div class="node n3">種目を1つ<small>ワークアウト</small></div>
       </div>
+      <ol class="loop-steps">
+        <li><b>走る</b><span>会場内のランニングコースを1km走ります。</span></li>
+        <li><b>切り替える</b><span>「ロックスゾーン」と呼ばれるエリアを通って、次の種目の場所へ向かいます。</span></li>
+        <li><b>種目を1つ</b><span>決められた距離や回数をやり切ったら、またコースへ。これを8回くり返してゴールです。</span></li>
+      </ol>
     </div>
-    <dl class="jp">
-      <div><dt>日本初開催</dt><dd>2025年8月 横浜<small>パシフィコ横浜</small></dd></div>
-      <div><dt>大阪大会</dt><dd>2026年1月30日〜2月1日<small>インテックス大阪</small></dd></div>
-      <div><dt>次の大会</dt><dd>日程は公式サイトで<small><a href="https://hyroxjapan.com/ja/" target="_blank" rel="noopener">HYROX Japan 公式サイト</a></small></dd></div>
-    </dl>
   </div>
 </section>
 
@@ -307,7 +89,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="nr">流れ</div>
-      <h2><span class="nb">1km走って、1種目。</span><span class="nb">それを8回。</span></h2>
+      <h2><span class="nb">スタートからゴールまで、</span><span class="nb">順番はこのとおり。</span></h2>
     </div>
     <ol class="course" id="course-list">
       <li class="lap"><div class="run"><span>ラン</span><b>1km</b><i></i></div>
@@ -328,27 +110,31 @@
         <div class="st"><span class="sn">8</span><h3>ウォールボール<small>Wall Balls</small></h3><p>しゃがんで立ち上がる勢いで、ボールを壁の的へ投げ上げる。</p><span class="amt">100<small>回</small></span></div></li>
     </ol>
     <p class="total"><small>合計</small><span>ラン 8km</span><span>＋ ワークアウト 8種目</span></p>
-    <p class="note" style="padding-left:2px">※種目の重さは、部門や性別ごとに決まっています。順番と距離・回数は全会場共通です。</p>
+    <div class="course-foot">
+      <p class="note">※種目の重さは、部門や性別ごとに決まっています。順番と距離・回数は全会場共通です。</p>
+      <p class="more"><a class="txt-link" href="hyrox-stations.html">8種目の動きと、使う部位を見る</a></p>
+    </div>
   </div>
 </section>
 
-<!-- 部門 -->
-<section class="alt" id="division">
+<!-- 特徴 -->
+<section id="point">
   <div class="wrap">
     <div class="sec-head">
-      <div class="nr">部門</div>
-      <h2><span class="nb">ひとりでも、</span><span class="nb">仲間とでも。</span></h2>
+      <div class="nr">特徴</div>
+      <h2><span class="nb">はじめてでも、</span><span class="nb">挑戦しやすい理由。</span></h2>
     </div>
-    <div class="divs">
-      <div class="div"><div class="ppl">1<small>人</small></div><h3>シングル<small>オープン／プロ</small></h3><p>ランも種目も、すべて1人で。プロはオープンより重さが上がります。</p></div>
-      <div class="div"><div class="ppl">2<small>人</small></div><h3>ダブルス</h3><p>2人1組。ランは2人で一緒に走り、種目は2人で分け合えます。</p></div>
-      <div class="div"><div class="ppl">4<small>人</small></div><h3>リレー</h3><p>4人1組でつなぐ部門。1人あたりの担当は、ラン2本と種目2つです。</p></div>
+    <div class="cols">
+      <div class="col"><div class="big">なし</div><h3>時間制限・予選</h3><p>制限時間がないので、自分のペースでゴールを目指せます。予選もなく、誰でもエントリーできます。</p></div>
+      <div class="col"><div class="big">16<small>歳から</small></div><h3>年齢別に順位が出る</h3><p>年齢ごとの区分があり、自分に近い年代の中での順位がわかります。</p></div>
+      <div class="col"><div class="big">2<small>人でも</small></div><h3>仲間と出られる</h3><p>2人で種目を分け合うダブルスや、4人でつなぐリレーもあります。</p></div>
     </div>
+    <p class="more"><a class="txt-link" href="hyrox-entry.html">部門のちがいと、出場までの流れを見る</a></p>
   </div>
 </section>
 
 <!-- きん肉こまつで -->
-<section id="club">
+<section class="alt" id="club">
   <div class="wrap">
     <div class="sec-head">
       <div class="nr">当店</div>
@@ -405,6 +191,13 @@
   </div>
 </section>
 
+<!-- つづき -->
+<section>
+  <div class="wrap">
+    <div class="next"><a href="hyrox-stations.html"><small>つづけて読む</small><b>8種目を知る</b><span>スキーエルゴからウォールボールまで、動きと使う部位。</span><u>このページを開く</u></a><a href="hyrox-entry.html"><small>つづけて読む</small><b>部門と出場まで</b><span>シングル・ダブルス・リレーの違いと、出場の条件。</span><u>このページを開く</u></a></div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section class="dark cta" id="contact">
   <div class="wrap">
@@ -433,74 +226,9 @@
 <script>
 /* 会員さまの大会写真。写真をもらったら photos/ に置いて、ここに1行ずつ足す。
    例: {src:"photos/race-01.jpg", w:1200, h:900, alt:"スレッドを押す会員さま", cap:"2026年1月 大阪大会"}
-   1枚もないあいだは、セクションとメニューの「大会写真」を出さない */
+   1枚もないあいだは、セクションを出さない */
 var RACE_PHOTOS=[];
-
-(function(){
-  var root=document.documentElement,anim=root.classList.contains('js');
-  root.classList.add('go');
-
-  /* 大会写真 */
-  var race=document.getElementById('race');
-  if(RACE_PHOTOS.length){
-    var grid=race.querySelector('.race-grid');
-    RACE_PHOTOS.forEach(function(p,i){
-      var f=document.createElement('figure');f.className='ph';f.style.setProperty('--d',i%3);
-      var im=document.createElement('img');im.src=p.src;im.alt=p.alt||'';im.loading='lazy';if(p.w){im.width=p.w;im.height=p.h}
-      f.appendChild(im);
-      if(p.cap){var c=document.createElement('figcaption');c.textContent=p.cap;f.appendChild(c)}
-      grid.appendChild(f);
-    });
-    race.hidden=false;
-    var rl=document.querySelector('.race-link');if(rl)rl.hidden=false;
-  }
-
-  var hd=document.getElementById('hd'),hero=document.getElementById('top'),sticky=document.querySelector('.sticky-cta');
-  var course=document.getElementById('course-list'),laps=[].slice.call(course.querySelectorAll('.lap'));
-
-  if(anim&&'IntersectionObserver' in window){
-    var groups=['.sec-head','.what-big','.what-body p','.jp>div','.total','.note','.div','.club-txt>*','.cap','.slot','.faq details','.cta .wrap>*'];
-    document.querySelectorAll(groups.join(',')).forEach(function(el){
-      el.classList.add('rv');
-      var i=0,p=el.previousElementSibling;while(p&&i<6){if(p.classList.contains('rv'))i++;p=p.previousElementSibling}
-      el.style.setProperty('--d',i);
-    });
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(!e.isIntersecting)return;
-      var el=e.target;io.unobserve(el);el.classList.add('in');
-      if(el.classList.contains('rv'))el.addEventListener('transitionend',function f(ev){if(ev.target!==el||ev.propertyName!=='transform')return;el.removeEventListener('transitionend',f);el.classList.remove('rv');el.style.removeProperty('--d')});
-    })},{rootMargin:'0px 0px -12% 0px',threshold:.12});
-    document.querySelectorAll('.rv,.ph').forEach(function(el){io.observe(el)});
-  }else{
-    document.querySelectorAll('.ph').forEach(function(el){el.classList.add('in')});
-    laps.forEach(function(l){l.classList.add('pass')});
-  }
-
-  var phs=anim?[].slice.call(document.querySelectorAll('.ph')):[],tick=false;
-  function onScroll(){
-    tick=false;
-    var y=window.scrollY,vh=window.innerHeight,hh=hero.offsetHeight;
-    hd.classList.toggle('top',y<hh-70);
-    var max=document.documentElement.scrollHeight-vh;
-    hd.style.setProperty('--p',max>0?Math.min(1,y/max).toFixed(4):1);
-    if(sticky)sticky.classList.toggle('show',y>hh*.6);
-    phs.forEach(function(el){
-      var r=el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;
-      var t=((r.top+r.height/2)-vh/2)/vh;
-      el.style.setProperty('--py',(t*-r.height*.06).toFixed(1)+'px');
-    });
-    /* コースのレール: 画面の6割の高さを「いま走っている位置」として満たしていく */
-    if(anim){
-      var cr=course.getBoundingClientRect(),line=vh*.6;
-      var cp=Math.max(0,Math.min(1,(line-cr.top)/cr.height));
-      course.style.setProperty('--cp',cp.toFixed(4));
-      laps.forEach(function(l){var s=l.querySelector('.st').getBoundingClientRect();l.classList.toggle('pass',s.top+s.height/2<line)});
-    }
-  }
-  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
-  window.addEventListener('resize',onScroll);
-  onScroll();
-})();
 </script>
+<script src="hyrox.js"></script>
 </body>
 </html>
