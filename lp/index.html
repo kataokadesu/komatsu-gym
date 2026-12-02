@@ -273,38 +273,38 @@
   a.goal{text-decoration:none;flex-direction:column;gap:1px}
   a.goal small{font-size:11px;font-weight:700;letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
 
-  /* 鍛えたい部位: 選ぶと人体図の該当部位が点き、右の説明が切り替わる。初期は「おまかせ」 */
-  .pick{display:grid;grid-template-columns:minmax(0,220px) auto minmax(0,1fr);column-gap:48px;align-items:center;border-top:1px solid rgba(255,255,255,.3);padding-top:28px}
-  .pick-opts{display:grid;gap:8px}
-  .opt{font-family:inherit;font-size:15px;font-weight:700;line-height:1.35;text-align:left;color:var(--paper);background:transparent;border:1.5px solid rgba(255,255,255,.45);border-radius:10px;padding:11px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .25s ease,color .25s ease,border-color .25s ease}
-  .opt small{font-size:10.5px;font-weight:900;letter-spacing:.1em;opacity:.7}
-  .opt.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  /* 鍛えたい部位: 竿に掛かった短冊（お品書き）から選ぶ。右から読む縦書きで、初期は「おまかせ」。
+     選んだ短冊だけ白くなって一段下がり、左に内容が出る */
+  .pick{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:64px;align-items:start;border-top:1px solid rgba(255,255,255,.3);padding-top:40px}
+  .tz{position:relative;display:flex;flex-direction:row-reverse;gap:10px;padding-top:5px}
+  .tz::before{content:"";position:absolute;left:-12px;right:-12px;top:0;height:5px;border-radius:3px;background:var(--paper)}
+  .opt{position:relative;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:flex-start;width:56px;height:232px;padding:20px 0 0;font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.22em;line-height:1;white-space:nowrap;color:var(--paper);background:transparent;border:1px solid rgba(255,255,255,.42);border-top:0;border-radius:0 0 3px 3px;cursor:pointer;transform-origin:50% 0;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s ease,color .3s ease,border-color .3s ease}
+  .opt::before{content:"";position:absolute;left:50%;top:-14px;width:1px;height:14px;background:var(--paper);opacity:0;transition:opacity .3s ease}
+  .opt.on{background:var(--paper);color:var(--ink);border-color:var(--paper);transform:translateY(14px)}
+  .opt.on::before{opacity:1}
   .opt:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
-  @media(hover:hover){.opt:not(.on):hover{border-color:var(--paper)}}
-  .figs{display:flex;gap:18px}
-  .figs figure{margin:0;text-align:center}
-  .figs svg{display:block;width:118px;height:auto}
-  .figs figcaption{font-size:11px;font-weight:700;letter-spacing:.3em;color:#a1a1aa;margin-top:8px}
-  .figs .seg{fill:transparent;stroke:rgba(255,255,255,.5);stroke-width:1.5;transition:fill .35s ease,stroke .35s ease;transition-delay:calc(var(--s,0)*45ms)}
-  .figs .seg.on{fill:var(--paper);stroke:var(--paper)}
-  .pick-txt h3{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,40px);letter-spacing:.08em;line-height:1.4}
-  .pick-txt p{font-size:15px;color:#d4d4d8;margin-top:10px;max-width:24em}
-  .pick-txt .lbl{font-size:11px;font-weight:700;letter-spacing:.24em;color:#a1a1aa;margin-top:22px}
-  .pick-txt ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-  .pick-txt li{font-size:13.5px;font-weight:700;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:4px 13px}
-  html.js .pick-txt.swap>*{animation:fadeup .35s ease both}
-  .pick-note{margin-top:26px;color:#d4d4d8;font-size:14px;max-width:40em}
-  @media(max-width:900px){
-    .pick{grid-template-columns:auto minmax(0,1fr);column-gap:28px;row-gap:26px}
-    .pick-opts{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
-    .opt{justify-content:center;text-align:center;padding:10px 6px;font-size:14px}
-    .opt small{display:none}
-  }
-  @media(max-width:560px){
-    .pick{grid-template-columns:1fr;justify-items:start}
-    .pick-opts{grid-template-columns:repeat(2,1fr);width:100%}
-    .figs{justify-self:center}
-    .figs svg{width:104px}
+  @media(hover:hover){.opt:not(.on):hover{border-color:var(--paper);transform:translateY(4px)}}
+  html.js .pick.in .opt{animation:tzsway 1.5s ease-out both;animation-delay:calc(var(--n,0)*70ms)}
+  @keyframes tzsway{0%{rotate:7deg}30%{rotate:-4.5deg}55%{rotate:2.6deg}78%{rotate:-1deg}100%{rotate:0deg}}
+  .pick-txt{padding-top:14px}
+  .pick-txt h3{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.2vw,48px);letter-spacing:.08em;line-height:1.35;white-space:nowrap}
+  .pick-txt p{font-size:15.5px;line-height:2;color:#d4d4d8;margin-top:14px;max-width:25em}
+  .pick-txt .lbl{font-size:11px;font-weight:700;letter-spacing:.26em;color:#a1a1aa;margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.3);max-width:25em}
+  .pick-txt ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px 0;margin-top:8px;font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:.08em}
+  .pick-txt li{white-space:nowrap}
+  .pick-txt li:not(:last-child)::after{content:"／";margin:0 14px;color:#71717a;font-weight:400}
+  html.js .pick-txt.swap>*{animation:fadeup .4s ease both}
+  html.js .pick-txt.swap>*:nth-child(2){animation-delay:.06s}
+  html.js .pick-txt.swap>*:nth-child(n+3){animation-delay:.12s}
+  .pick-note{margin-top:44px;color:#a1a1aa;font-size:13.5px;max-width:40em}
+  @media(max-width:860px){
+    .pick{grid-template-columns:1fr;row-gap:34px}
+    .tz{order:-1;gap:6px;margin:0 6px}
+    .tz::before{left:-6px;right:-6px}
+    .opt{flex:1;width:auto;min-width:0;height:184px;font-size:15.5px;letter-spacing:.16em;padding-top:16px}
+    .pick-txt{padding-top:0}
+    .pick-txt ul{font-size:16.5px}
+    .pick-txt li:not(:last-child)::after{margin:0 10px}
   }
 
   /* 料金 */
@@ -732,22 +732,21 @@
     </div>
     <p class="goal-label part">鍛えたい部位</p>
     <div class="pick" id="pick">
-      <div class="pick-opts" role="group" aria-label="鍛えたい部位を選ぶ">
-      <button type="button" class="opt on" data-k="omakase" aria-pressed="true">おまかせ<small>迷ったら</small></button>
-      <button type="button" class="opt" data-k="shoulder-chest" aria-pressed="false">肩・胸</button>
-      <button type="button" class="opt" data-k="back" aria-pressed="false">背中</button>
-      <button type="button" class="opt" data-k="arm" aria-pressed="false">二の腕</button>
-      <button type="button" class="opt" data-k="waist" aria-pressed="false">ウエスト</button>
-      <button type="button" class="opt" data-k="hip" aria-pressed="false">お尻・ふともも</button>
-      <button type="button" class="opt" data-k="posture" aria-pressed="false">姿勢改善</button>
-      <button type="button" class="opt" data-k="all" aria-pressed="false">全身</button>
-      </div>
-      <div class="figs" aria-hidden="true"><figure><svg viewBox="0 0 120 256" role="img" aria-hidden="true"><circle cx="60" cy="20" r="14" class="seg" data-p="none" style="--s:0"/><rect x="19" y="44" width="24" height="18" rx="9" class="seg" data-p="shoulder" style="--s:1"/><rect x="77" y="44" width="24" height="18" rx="9" class="seg" data-p="shoulder" style="--s:1"/><rect x="41" y="42" width="38" height="40" rx="9" class="seg" data-p="chest" style="--s:2"/><rect x="17" y="66" width="17" height="40" rx="8.5" class="seg" data-p="arm" style="--s:3"/><rect x="86" y="66" width="17" height="40" rx="8.5" class="seg" data-p="arm" style="--s:3"/><rect x="43" y="86" width="34" height="30" rx="8" class="seg" data-p="waist" style="--s:4"/><rect x="15" y="110" width="14" height="38" rx="7" class="seg" data-p="none" style="--s:5"/><rect x="91" y="110" width="14" height="38" rx="7" class="seg" data-p="none" style="--s:5"/><rect x="40" y="120" width="40" height="24" rx="11" class="seg" data-p="none" style="--s:6"/><rect x="40" y="148" width="18.5" height="52" rx="9" class="seg" data-p="thigh" style="--s:7"/><rect x="61.5" y="148" width="18.5" height="52" rx="9" class="seg" data-p="thigh" style="--s:7"/><rect x="42" y="204" width="14.5" height="46" rx="7" class="seg" data-p="none" style="--s:8"/><rect x="63.5" y="204" width="14.5" height="46" rx="7" class="seg" data-p="none" style="--s:8"/></svg><figcaption>前</figcaption></figure><figure><svg viewBox="0 0 120 256" role="img" aria-hidden="true"><circle cx="60" cy="20" r="14" class="seg" data-p="none" style="--s:0"/><rect x="19" y="44" width="24" height="18" rx="9" class="seg" data-p="shoulder" style="--s:1"/><rect x="77" y="44" width="24" height="18" rx="9" class="seg" data-p="shoulder" style="--s:1"/><rect x="41" y="42" width="38" height="40" rx="9" class="seg" data-p="back" style="--s:2"/><rect x="17" y="66" width="17" height="40" rx="8.5" class="seg" data-p="arm" style="--s:3"/><rect x="86" y="66" width="17" height="40" rx="8.5" class="seg" data-p="arm" style="--s:3"/><rect x="43" y="86" width="34" height="30" rx="8" class="seg" data-p="waist" style="--s:4"/><rect x="15" y="110" width="14" height="38" rx="7" class="seg" data-p="none" style="--s:5"/><rect x="91" y="110" width="14" height="38" rx="7" class="seg" data-p="none" style="--s:5"/><rect x="40" y="120" width="40" height="24" rx="11" class="seg" data-p="hip" style="--s:6"/><rect x="40" y="148" width="18.5" height="52" rx="9" class="seg" data-p="thigh" style="--s:7"/><rect x="61.5" y="148" width="18.5" height="52" rx="9" class="seg" data-p="thigh" style="--s:7"/><rect x="42" y="204" width="14.5" height="46" rx="7" class="seg" data-p="none" style="--s:8"/><rect x="63.5" y="204" width="14.5" height="46" rx="7" class="seg" data-p="none" style="--s:8"/></svg><figcaption>後ろ</figcaption></figure></div>
       <div class="pick-txt" id="pick-txt" aria-live="polite">
         <h3>おまかせ</h3>
         <p>決めていなくても大丈夫。ヒアリングの内容とその日の体調を見て、トレーナーがメニューを組みます。</p>
         <div class="lbl">メニューの決め方</div>
         <ul><li>目的</li><li>運動経験</li><li>その日の体調</li></ul>
+      </div>
+      <div class="tz" role="group" aria-label="鍛えたい部位を選ぶ">
+        <button type="button" class="opt on" data-k="omakase" aria-pressed="true" style="--n:0">おまかせ</button>
+        <button type="button" class="opt" data-k="shoulder-chest" aria-pressed="false" style="--n:1">肩・胸</button>
+        <button type="button" class="opt" data-k="back" aria-pressed="false" style="--n:2">背中</button>
+        <button type="button" class="opt" data-k="arm" aria-pressed="false" style="--n:3">二の腕</button>
+        <button type="button" class="opt" data-k="waist" aria-pressed="false" style="--n:4">ウエスト</button>
+        <button type="button" class="opt" data-k="hip" aria-pressed="false" style="--n:5">お尻・ふともも</button>
+        <button type="button" class="opt" data-k="posture" aria-pressed="false" style="--n:6">姿勢改善</button>
+        <button type="button" class="opt" data-k="all" aria-pressed="false" style="--n:7">全身</button>
       </div>
     </div>
     <p class="pick-note">鍛えたい部位は、体験前のヒアリングシートで選べます。全身はもちろん、部位を絞ったトレーニングも可能です。運動経験は問いません。</p>
@@ -1002,7 +1001,7 @@ document.querySelectorAll('.ptabs button').forEach(b=>b.addEventListener('click'
 
   /* スクロールで現れる要素。兄弟の中の順番で少しずつ遅らせる */
   if(anim&&'IntersectionObserver' in window){
-    var groups=['.sec-head','.worry','.answer','.feature','.goal-label','.goal','.dark-note','.trial','.ptabs','.ptable','.conds','.step','.app li','.phone','.faq details','.info dl','.mapbox','.cta .wrap>*','.ftxt>.rv','.intro-big','.intro-body p','.scap','.scene-lead','.scene-note','.pick','.pick-note','.tf-head','.tf-step','.tf-end'];
+    var groups=['.sec-head','.worry','.answer','.feature','.goal-label','.goal','.dark-note','.trial','.ptabs','.ptable','.conds','.step','.app li','.phone','.faq details','.info dl','.mapbox','.cta .wrap>*','.ftxt>.rv','.intro-big','.intro-body p','.scap','.scene-lead','.scene-note','.pick-txt','.pick-note','.tf-head','.tf-step','.tf-end'];
     document.querySelectorAll(groups.join(',')).forEach(function(el){
       if(el.closest('.ba')&&!el.classList.contains('sec-head'))return;
       el.classList.add('rv');
@@ -1014,7 +1013,7 @@ document.querySelectorAll('.ptabs button').forEach(b=>b.addEventListener('click'
       var el=e.target;io.unobserve(el);el.classList.add('in');
       if(el.classList.contains('rv'))el.addEventListener('transitionend',function f(ev){if(ev.target!==el||ev.propertyName!=='transform')return;el.removeEventListener('transitionend',f);el.classList.remove('rv');el.style.removeProperty('--d')});
     })},{rootMargin:'0px 0px -12% 0px',threshold:.12});
-    document.querySelectorAll('.rv,.ph,.map-frame').forEach(function(el){io.observe(el)});
+    document.querySelectorAll('.rv,.ph,.map-frame,.pick').forEach(function(el){io.observe(el)});
   }else{
     document.querySelectorAll('.ph,.step,.map-frame').forEach(function(el){el.classList.add('in')});
     document.querySelectorAll('.tf-step').forEach(function(el){el.classList.add('pass')});
@@ -1047,25 +1046,23 @@ document.querySelectorAll('.ptabs button').forEach(b=>b.addEventListener('click'
   window.addEventListener('resize',onScroll);
   onScroll();
 
-  /* 鍛えたい部位: 選んだ部位を人体図に点け、説明を切り替える */
+  /* 鍛えたい部位: 選んだ短冊を白くして、左の説明を切り替える */
   var PICK={
-    'omakase':{t:'おまかせ',p:'決めていなくても大丈夫。ヒアリングの内容とその日の体調を見て、トレーナーがメニューを組みます。',lbl:'メニューの決め方',l:['目的','運動経験','その日の体調'],on:['shoulder','chest','back','arm','waist','hip','thigh']},
-    'shoulder-chest':{t:'肩・胸',p:'肩まわりと胸を中心に鍛えます。',l:['ショルダープレス','ダンベルプレス','サイドレイズ'],on:['shoulder','chest']},
-    'back':{t:'背中',p:'背中の大きな筋肉を中心に鍛えます。',l:['ラットプルダウン','ローイング','デッドリフト'],on:['back']},
-    'arm':{t:'二の腕',p:'腕の裏側を中心に、腕まわりを鍛えます。',l:['プレスダウン','キックバック','ダンベルカール'],on:['arm']},
-    'waist':{t:'ウエスト',p:'お腹まわりと体幹を鍛えます。',l:['プランク','クランチ','ツイスト'],on:['waist']},
-    'hip':{t:'お尻・ふともも',p:'下半身の大きな筋肉を鍛えます。',l:['スクワット','ヒップスラスト','レッグプレス'],on:['hip','thigh']},
-    'posture':{t:'姿勢改善',p:'背中・お腹・お尻を、バランスよく鍛えます。',l:['ローイング','プランク','ヒップリフト'],on:['back','waist','hip']},
-    'all':{t:'全身',p:'上半身・下半身・体幹を、まんべんなく鍛えます。',l:['スクワット','プレス','ローイング'],on:['shoulder','chest','back','arm','waist','hip','thigh']}
+    'omakase':{t:'おまかせ',p:'決めていなくても大丈夫。ヒアリングの内容とその日の体調を見て、トレーナーがメニューを組みます。',lbl:'メニューの決め方',l:['目的','運動経験','その日の体調']},
+    'shoulder-chest':{t:'肩・胸',p:'肩まわりと胸を中心に鍛えます。',l:['ショルダープレス','ダンベルプレス','サイドレイズ']},
+    'back':{t:'背中',p:'背中の大きな筋肉を中心に鍛えます。',l:['ラットプルダウン','ローイング','デッドリフト']},
+    'arm':{t:'二の腕',p:'腕の裏側を中心に、腕まわりを鍛えます。',l:['プレスダウン','キックバック','ダンベルカール']},
+    'waist':{t:'ウエスト',p:'お腹まわりと体幹を鍛えます。',l:['プランク','クランチ','ツイスト']},
+    'hip':{t:'お尻・ふともも',p:'下半身の大きな筋肉を鍛えます。',l:['スクワット','ヒップスラスト','レッグプレス']},
+    'posture':{t:'姿勢改善',p:'背中・お腹・お尻を、バランスよく鍛えます。',l:['ローイング','プランク','ヒップリフト']},
+    'all':{t:'全身',p:'上半身・下半身・体幹を、まんべんなく鍛えます。',l:['スクワット','プレス','ローイング']}
   };
   var pick=document.getElementById('pick');
   if(pick){
-    var opts=[].slice.call(pick.querySelectorAll('.opt')),segs=[].slice.call(pick.querySelectorAll('.seg')),ptxt=document.getElementById('pick-txt');
-    function choose(k,write){
+    var opts=[].slice.call(pick.querySelectorAll('.opt')),ptxt=document.getElementById('pick-txt');
+    function choose(k){
       var d=PICK[k];if(!d)return;
       opts.forEach(function(o){var on=o.dataset.k===k;o.classList.toggle('on',on);o.setAttribute('aria-pressed',on)});
-      segs.forEach(function(g){g.classList.toggle('on',d.on.indexOf(g.dataset.p)>=0)});
-      if(!write)return;
       ptxt.innerHTML='';
       var h=document.createElement('h3');h.textContent=d.t;
       var p=document.createElement('p');p.textContent=d.p;
@@ -1074,11 +1071,7 @@ document.querySelectorAll('.ptabs button').forEach(b=>b.addEventListener('click'
       [h,p,lb,ul].forEach(function(e){ptxt.appendChild(e)});
       ptxt.classList.remove('swap');void ptxt.offsetWidth;ptxt.classList.add('swap');
     }
-    opts.forEach(function(o){o.addEventListener('click',function(){choose(o.dataset.k,true)})});
-    /* 画面に入ったときに、人体図を上から順に点ける */
-    if(anim&&'IntersectionObserver' in window){
-      new IntersectionObserver(function(es,ob){if(es[0].isIntersecting){ob.disconnect();choose('omakase',false)}},{threshold:.35}).observe(pick);
-    }else choose('omakase',false);
+    opts.forEach(function(o){o.addEventListener('click',function(){choose(o.dataset.k)})});
   }
 
   /* 地図: ふだんは自前の地図。ボタンを押したときだけGoogleの航空写真を読み込む */
