@@ -219,6 +219,22 @@
     .ba>.dark-note{grid-row:auto}
   }
 
+  /* 指導風景: 大きい1枚と、右に2枚。写真はイメージ（お客さん役は実在の会員さまではない） */
+  .scenes{display:grid;grid-template-columns:7fr 5fr;column-gap:24px;align-items:start}
+  .scene-main{grid-column:1;grid-row:1}
+  .scene-side{grid-column:2;grid-row:1;display:grid;row-gap:24px}
+  .scene .ph{aspect-ratio:4/3}
+  .scene figcaption,.scap{display:flex;align-items:baseline;gap:12px;padding:12px 2px 0;font-size:14px;color:#3f3f46}
+  .scap b{flex:0 0 auto;font-size:11px;font-weight:900;letter-spacing:.14em;line-height:1;padding:5px 8px;border-radius:5px;background:var(--ink);color:var(--paper)}
+  .scene-lead{margin-top:36px;font-family:var(--serif);font-weight:600;font-size:clamp(19px,2.3vw,25px);line-height:1.85;letter-spacing:.07em}
+  .scene-note{margin-top:14px;font-size:12.5px;color:var(--muted)}
+  @media(max-width:760px){
+    .scenes{grid-template-columns:1fr;row-gap:22px}
+    .scene-main,.scene-side{grid-column:1;grid-row:auto}
+    .scene-side{row-gap:22px}
+    .scene-lead{margin-top:22px}
+  }
+
   /* 店内 */
   .floorrow{display:grid;grid-template-columns:7fr 5fr;gap:44px;align-items:stretch;margin-top:84px}
   .sec-head+.floorrow{margin-top:0}
@@ -254,6 +270,42 @@
   .goal.fill{background:var(--paper);color:var(--ink)}
   @media (max-width:640px){.goals{grid-template-columns:repeat(2,1fr);gap:8px}.goal{font-size:14px;min-height:48px}}
   .dark-note{margin-top:26px;color:#d4d4d8;font-size:14px;max-width:40em}
+  a.goal{text-decoration:none;flex-direction:column;gap:1px}
+  a.goal small{font-size:11px;font-weight:700;letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
+
+  /* 鍛えたい部位: 選ぶと人体図の該当部位が点き、右の説明が切り替わる。初期は「おまかせ」 */
+  .pick{display:grid;grid-template-columns:minmax(0,220px) auto minmax(0,1fr);column-gap:48px;align-items:center;border-top:1px solid rgba(255,255,255,.3);padding-top:28px}
+  .pick-opts{display:grid;gap:8px}
+  .opt{font-family:inherit;font-size:15px;font-weight:700;line-height:1.35;text-align:left;color:var(--paper);background:transparent;border:1.5px solid rgba(255,255,255,.45);border-radius:10px;padding:11px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .25s ease,color .25s ease,border-color .25s ease}
+  .opt small{font-size:10.5px;font-weight:900;letter-spacing:.1em;opacity:.7}
+  .opt.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .opt:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+  @media(hover:hover){.opt:not(.on):hover{border-color:var(--paper)}}
+  .figs{display:flex;gap:18px}
+  .figs figure{margin:0;text-align:center}
+  .figs svg{display:block;width:118px;height:auto}
+  .figs figcaption{font-size:11px;font-weight:700;letter-spacing:.3em;color:#a1a1aa;margin-top:8px}
+  .figs .seg{fill:transparent;stroke:rgba(255,255,255,.5);stroke-width:1.5;transition:fill .35s ease,stroke .35s ease;transition-delay:calc(var(--s,0)*45ms)}
+  .figs .seg.on{fill:var(--paper);stroke:var(--paper)}
+  .pick-txt h3{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,40px);letter-spacing:.08em;line-height:1.4}
+  .pick-txt p{font-size:15px;color:#d4d4d8;margin-top:10px;max-width:24em}
+  .pick-txt .lbl{font-size:11px;font-weight:700;letter-spacing:.24em;color:#a1a1aa;margin-top:22px}
+  .pick-txt ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .pick-txt li{font-size:13.5px;font-weight:700;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:4px 13px}
+  html.js .pick-txt.swap>*{animation:fadeup .35s ease both}
+  .pick-note{margin-top:26px;color:#d4d4d8;font-size:14px;max-width:40em}
+  @media(max-width:900px){
+    .pick{grid-template-columns:auto minmax(0,1fr);column-gap:28px;row-gap:26px}
+    .pick-opts{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
+    .opt{justify-content:center;text-align:center;padding:10px 6px;font-size:14px}
+    .opt small{display:none}
+  }
+  @media(max-width:560px){
+    .pick{grid-template-columns:1fr;justify-items:start}
+    .pick-opts{grid-template-columns:repeat(2,1fr);width:100%}
+    .figs{justify-self:center}
+    .figs svg{width:104px}
+  }
 
   /* 料金 */
   .trial{background:var(--ink);color:var(--paper);border-radius:18px;padding:30px 28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-bottom:28px;border:2px solid var(--lime)}
@@ -300,6 +352,39 @@
   .step p{font-size:14px;color:#3f3f46}
   @media(max-width:860px){.flow{grid-template-columns:1fr 1fr}}
   @media(max-width:520px){.flow{grid-template-columns:1fr}}
+
+  /* 体験トレーニング当日の流れ: 左の線が読み進めた分だけ伸びる。
+     写真・動画は .tf-media に入れる。空のあいだは枠ごと出さず、文章だけで成立する */
+  .tf-head{margin-top:84px;display:grid;grid-template-columns:auto 1fr;column-gap:28px;align-items:end;border-top:2px solid var(--ink);padding-top:22px}
+  .tf-head h3{font-family:var(--serif);font-weight:600;font-size:clamp(22px,3vw,30px);letter-spacing:.06em;line-height:1.5}
+  .tf-head p{font-size:14.5px;color:#3f3f46;justify-self:end;max-width:26em}
+  .tf{position:relative;list-style:none;padding-left:64px;margin-top:36px;--cp:1}
+  .tf::before,.tf::after{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px}
+  .tf::before{background:var(--line)}
+  .tf::after{background:var(--ink);transform-origin:50% 0;transform:scaleY(var(--cp))}
+  .tf-step{position:relative;display:grid;grid-template-columns:1fr;column-gap:36px;align-items:start;padding:18px 0}
+  .tf-step:has(.tf-media:not(:empty)){grid-template-columns:6fr 5fr}
+  .tf-n{position:absolute;left:-64px;top:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:20px;line-height:1;background:var(--ink);color:var(--paper);border:2px solid var(--ink);z-index:1;transition:background .4s ease,color .4s ease,border-color .4s ease}
+  html.js .tf-step:not(.pass) .tf-n{background:var(--paper);color:var(--muted);border-color:var(--line)}
+  .tf-body h4{font-size:19px;letter-spacing:.04em;line-height:1.5;padding-top:6px}
+  .tf-body p{font-size:14.5px;color:#3f3f46;margin-top:6px;max-width:30em}
+  .tf-media:empty{display:none}
+  .tf-media{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--smoke)}
+  .tf-media img,.tf-media video{width:100%;height:100%;object-fit:cover;display:block}
+  .tf-slot{width:100%;height:100%;display:grid;place-items:center;text-align:center;border:1.5px dashed #a1a1aa;border-radius:16px;font-size:13px;font-weight:700;line-height:1.6;color:var(--muted)}
+  .tf-end{margin:28px 0 0 64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;border:1.5px solid var(--ink);border-radius:16px;padding:22px 26px}
+  .tf-end b{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.6vw,26px);letter-spacing:.06em}
+  .tf-end span{display:block;font-size:13.5px;color:#3f3f46}
+  @media(max-width:760px){
+    .tf-head{grid-template-columns:1fr;row-gap:8px;margin-top:60px}
+    .tf-head p{justify-self:start}
+    .tf{padding-left:46px}
+    .tf::before,.tf::after{left:15px}
+    .tf-n{left:-46px;width:32px;height:32px;font-size:16px;top:20px}
+    .tf-step,.tf-step:has(.tf-media:not(:empty)){grid-template-columns:1fr;row-gap:14px}
+    .tf-end{margin-left:0;padding:20px}
+    .tf-end .btn{width:100%}
+  }
 
   /* 予約アプリ */
   .app{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -450,6 +535,7 @@
       <a href="#results">実績</a>
       <a href="#feature">特徴</a>
       <a href="#gym">店内</a>
+      <a href="hyrox.html">HYROX</a>
       <a href="#price">料金</a>
       <a href="#flow">ご利用の流れ</a>
       <a href="#faq">よくある質問</a>
@@ -569,6 +655,34 @@
   </div>
 </section>
 
+<!-- 指導風景 -->
+<section id="coaching">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="nr">指導</div>
+      <h2><span class="nb">すぐ横で、</span><span class="nb">フォームから見る。</span></h2>
+    </div>
+    <div class="scenes">
+      <div class="scene scene-main">
+        <figure class="ph"><img src="photos/coach-1.jpg" width="1230" height="924" loading="lazy" alt="1階でダンベルスクワットをする男性の横に、トレーナーが立ってフォームを見ている"></figure>
+        <div class="scap"><b>パーソナル</b><span>スクワット。横でフォーム確認</span></div>
+        <p class="scene-lead"><span class="nb">フォームから負荷まで、</span><span class="nb">トレーナーが</span><span class="nb">つきっきりで見ます。</span></p>
+        <p class="scene-note">※写真はイメージです。</p>
+      </div>
+      <div class="scene-side">
+        <div class="scene">
+          <figure class="ph" style="--d:1"><img src="photos/coach-2.jpg" width="1230" height="924" loading="lazy" alt="1階のベンチでショルダープレスをする女性の後ろから、トレーナーが肘に手を添えている"></figure>
+          <div class="scap"><b>パーソナル</b><span>ショルダープレス。肘に手を添えて</span></div>
+        </div>
+        <div class="scene">
+          <figure class="ph" style="--d:2"><img src="photos/coach-3.jpg" width="1230" height="924" loading="lazy" alt="2階の人工芝でスレッドを押す男性の横で、トレーナーがかがんで声をかけている"></figure>
+          <div class="scap"><b>HYROX</b><span>スレッドプッシュ。横で声かけ</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 店内 -->
 <section class="alt" id="gym">
   <div class="wrap">
@@ -590,7 +704,7 @@
       <div class="ftxt">
         <div class="fno rv">2F</div>
         <h3 class="rv">HYROX・有酸素エリア</h3>
-        <p class="rv">人工芝のレーンに、スレッド、ローイング、トレッドミル。HYROXの種目に対応した器具がそろっています。</p>
+        <p class="rv">人工芝のレーンに、スレッド、ローイング、トレッドミル。HYROXの種目に対応した器具がそろっています。<br><a class="txt-link" href="hyrox.html">HYROXとは</a></p>
         <div class="smalls">
           <figure class="ph" style="--d:1"><img src="photos/gym-2f-2.jpg" width="1200" height="900" loading="lazy" alt="2階のマシンエリア"></figure>
           <figure class="ph" style="--d:2"><img src="photos/gym-2f-3.jpg" width="1200" height="900" loading="lazy" alt="2階のトレッドミルとローイングマシン"></figure>
@@ -614,18 +728,29 @@
       <span class="goal fill">体力づくり</span>
       <span class="goal fill">筋力向上</span>
       <span class="goal fill">ボディメイク<br>大会出場</span>
-      <span class="goal fill">HYROX出場</span>
+      <a class="goal fill" href="hyrox.html">HYROX出場<small>くわしく見る</small></a>
     </div>
-    <p class="goal-label part">気になる部位</p>
-    <div class="goals">
-      <span class="goal">姿勢改善</span>
-      <span class="goal">お尻・ふともも</span>
-      <span class="goal">ウエスト</span>
-      <span class="goal">二の腕</span>
-      <span class="goal">背中</span>
-      <span class="goal">肩・胸</span>
+    <p class="goal-label part">鍛えたい部位</p>
+    <div class="pick" id="pick">
+      <div class="pick-opts" role="group" aria-label="鍛えたい部位を選ぶ">
+      <button type="button" class="opt on" data-k="omakase" aria-pressed="true">おまかせ<small>迷ったら</small></button>
+      <button type="button" class="opt" data-k="shoulder-chest" aria-pressed="false">肩・胸</button>
+      <button type="button" class="opt" data-k="back" aria-pressed="false">背中</button>
+      <button type="button" class="opt" data-k="arm" aria-pressed="false">二の腕</button>
+      <button type="button" class="opt" data-k="waist" aria-pressed="false">ウエスト</button>
+      <button type="button" class="opt" data-k="hip" aria-pressed="false">お尻・ふともも</button>
+      <button type="button" class="opt" data-k="posture" aria-pressed="false">姿勢改善</button>
+      <button type="button" class="opt" data-k="all" aria-pressed="false">全身</button>
+      </div>
+      <div class="figs" aria-hidden="true"><figure><svg viewBox="0 0 120 256" role="img" aria-hidden="true"><circle cx="60" cy="20" r="14" class="seg" data-p="none" style="--s:0"/><rect x="19" y="44" width="24" height="18" rx="9" class="seg" data-p="shoulder" style="--s:1"/><rect x="77" y="44" width="24" height="18" rx="9" class="seg" data-p="shoulder" style="--s:1"/><rect x="41" y="42" width="38" height="40" rx="9" class="seg" data-p="chest" style="--s:2"/><rect x="17" y="66" width="17" height="40" rx="8.5" class="seg" data-p="arm" style="--s:3"/><rect x="86" y="66" width="17" height="40" rx="8.5" class="seg" data-p="arm" style="--s:3"/><rect x="43" y="86" width="34" height="30" rx="8" class="seg" data-p="waist" style="--s:4"/><rect x="15" y="110" width="14" height="38" rx="7" class="seg" data-p="none" style="--s:5"/><rect x="91" y="110" width="14" height="38" rx="7" class="seg" data-p="none" style="--s:5"/><rect x="40" y="120" width="40" height="24" rx="11" class="seg" data-p="none" style="--s:6"/><rect x="40" y="148" width="18.5" height="52" rx="9" class="seg" data-p="thigh" style="--s:7"/><rect x="61.5" y="148" width="18.5" height="52" rx="9" class="seg" data-p="thigh" style="--s:7"/><rect x="42" y="204" width="14.5" height="46" rx="7" class="seg" data-p="none" style="--s:8"/><rect x="63.5" y="204" width="14.5" height="46" rx="7" class="seg" data-p="none" style="--s:8"/></svg><figcaption>前</figcaption></figure><figure><svg viewBox="0 0 120 256" role="img" aria-hidden="true"><circle cx="60" cy="20" r="14" class="seg" data-p="none" style="--s:0"/><rect x="19" y="44" width="24" height="18" rx="9" class="seg" data-p="shoulder" style="--s:1"/><rect x="77" y="44" width="24" height="18" rx="9" class="seg" data-p="shoulder" style="--s:1"/><rect x="41" y="42" width="38" height="40" rx="9" class="seg" data-p="back" style="--s:2"/><rect x="17" y="66" width="17" height="40" rx="8.5" class="seg" data-p="arm" style="--s:3"/><rect x="86" y="66" width="17" height="40" rx="8.5" class="seg" data-p="arm" style="--s:3"/><rect x="43" y="86" width="34" height="30" rx="8" class="seg" data-p="waist" style="--s:4"/><rect x="15" y="110" width="14" height="38" rx="7" class="seg" data-p="none" style="--s:5"/><rect x="91" y="110" width="14" height="38" rx="7" class="seg" data-p="none" style="--s:5"/><rect x="40" y="120" width="40" height="24" rx="11" class="seg" data-p="hip" style="--s:6"/><rect x="40" y="148" width="18.5" height="52" rx="9" class="seg" data-p="thigh" style="--s:7"/><rect x="61.5" y="148" width="18.5" height="52" rx="9" class="seg" data-p="thigh" style="--s:7"/><rect x="42" y="204" width="14.5" height="46" rx="7" class="seg" data-p="none" style="--s:8"/><rect x="63.5" y="204" width="14.5" height="46" rx="7" class="seg" data-p="none" style="--s:8"/></svg><figcaption>後ろ</figcaption></figure></div>
+      <div class="pick-txt" id="pick-txt" aria-live="polite">
+        <h3>おまかせ</h3>
+        <p>決めていなくても大丈夫。ヒアリングの内容とその日の体調を見て、トレーナーがメニューを組みます。</p>
+        <div class="lbl">メニューの決め方</div>
+        <ul><li>目的</li><li>運動経験</li><li>その日の体調</li></ul>
+      </div>
     </div>
-    <p class="dark-note">全身はもちろん、肩・胸・ウエスト・お尻・ふともも・背中・二の腕など、部位を絞ったトレーニングも可能です。運動経験は問いません。</p>
+    <p class="pick-note">鍛えたい部位は、体験前のヒアリングシートで選べます。全身はもちろん、部位を絞ったトレーニングも可能です。運動経験は問いません。</p>
   </div>
 </section>
 
@@ -731,6 +856,29 @@
       <div class="step"><div class="n">STEP 03</div><h3>カウンセリング＋体験</h3><p>ご来店いただき、トレーナーとカウンセリングのあと実際にトレーニングを体感します。</p></div>
       <div class="step"><div class="n">STEP 04</div><h3>ご入会</h3><p>回数券か月額プランを選べば、あとはアプリで予約するだけ。体験当日のご入会で体験料は無料です。</p></div>
     </div>
+
+    <div class="tf-head" id="trial">
+      <h3>体験トレーニング当日の流れ</h3>
+      <p>ご来店からプランのご案内まで。はじめての方も、この順番で進めます。</p>
+    </div>
+    <ol class="tf" id="tf">
+      <li class="tf-step"><span class="tf-n">1</span>
+        <div class="tf-body"><h4>ご来店</h4><p>ご予約の時間に、ロゴ入りの白いのれんを目印にお越しください。深井駅から徒歩8分、駐車場もあります。</p></div>
+        <div class="tf-media"></div></li>
+      <li class="tf-step"><span class="tf-n">2</span>
+        <div class="tf-body"><h4>カウンセリング</h4><p>事前に入力いただいたヒアリングシートをもとに、目的・鍛えたい部位・運動経験を伺います。決めていなければ「おまかせ」で大丈夫です。</p></div>
+        <div class="tf-media"></div></li>
+      <li class="tf-step"><span class="tf-n">3</span>
+        <div class="tf-body"><h4>トレーニング体験</h4><p>トレーナーがすぐ横について、フォームから負荷まで見ながら実際に体を動かします。運動が初めての方は、無理のない内容から始めます。</p></div>
+        <div class="tf-media"></div></li>
+      <li class="tf-step"><span class="tf-n">4</span>
+        <div class="tf-body"><h4>ふり返りとプランのご案内</h4><p>体験の内容をふり返り、通い方に合うプラン（回数券・月額）をご案内します。体験当日のご入会で、体験料は無料です。</p></div>
+        <div class="tf-media"></div></li>
+    </ol>
+    <div class="tf-end">
+      <div><b>体験トレーニング 3,300円</b><span>ペアは1名 2,200円（税込）。体験当日のご入会で体験料は無料です。</span></div>
+      <a class="btn solid" href="https://kataokadesu.github.io/komatsu-gym/?taiken">体験を申し込む</a>
+    </div>
   </div>
 </section>
 
@@ -770,7 +918,7 @@
       <details><summary>回数券の有効期限はありますか？</summary><p>初めてご利用いただいた日から6か月間です。</p></details>
       <details><summary>キャンセルはできますか？</summary><p>前日23:59までならアプリから無料でキャンセルでき、チケットも戻ります。当日キャンセル・無断キャンセルは1回分の消化となります。</p></details>
       <details><summary>友人と一緒に受けられますか？</summary><p>はい。アプリの「相乗り」機能で、同じ時間に一緒にトレーニングできます。ペア料金は1名あたりの料金がお得になります。</p></details>
-      <details><summary>HYROXトレーニングとは何ですか？</summary><p>ランニングと8種目のワークアウトを組み合わせた世界的フィットネスレース「HYROX」に向けた、最大4名のグループトレーニングです。きん肉こまつはHYROXの公式認定ジムです。大会出場を目指す方はもちろん、体力づくりにもおすすめです。</p></details>
+      <details><summary>HYROXトレーニングとは何ですか？</summary><p>ランニングと8種目のワークアウトを組み合わせた世界的フィットネスレース「HYROX」に向けた、最大4名のグループトレーニングです。きん肉こまつはHYROXの公式認定ジムです。大会出場を目指す方はもちろん、体力づくりにもおすすめです。<br><a href="hyrox.html">HYROXについてくわしく見る</a></p></details>
       <details><summary>ジムに通えなくても指導を受けられますか？</summary><p>はい。オンラインコース（食事サポート 月10,000円／トータルサポート 月20,000円）をご用意しています。</p></details>
       <details><summary>営業時間を教えてください。</summary><p>11:00〜22:00（完全予約制）です。定休日は不定休です。深井駅から徒歩8分、駐車場もございますので車でもお越しいただけます。</p></details>
     </div>
@@ -854,7 +1002,7 @@ document.querySelectorAll('.ptabs button').forEach(b=>b.addEventListener('click'
 
   /* スクロールで現れる要素。兄弟の中の順番で少しずつ遅らせる */
   if(anim&&'IntersectionObserver' in window){
-    var groups=['.sec-head','.worry','.answer','.feature','.goal-label','.goal','.dark-note','.trial','.ptabs','.ptable','.conds','.step','.app li','.phone','.faq details','.info dl','.mapbox','.cta .wrap>*','.ftxt>.rv','.intro-big','.intro-body p'];
+    var groups=['.sec-head','.worry','.answer','.feature','.goal-label','.goal','.dark-note','.trial','.ptabs','.ptable','.conds','.step','.app li','.phone','.faq details','.info dl','.mapbox','.cta .wrap>*','.ftxt>.rv','.intro-big','.intro-body p','.scap','.scene-lead','.scene-note','.pick','.pick-note','.tf-head','.tf-step','.tf-end'];
     document.querySelectorAll(groups.join(',')).forEach(function(el){
       if(el.closest('.ba')&&!el.classList.contains('sec-head'))return;
       el.classList.add('rv');
@@ -869,10 +1017,11 @@ document.querySelectorAll('.ptabs button').forEach(b=>b.addEventListener('click'
     document.querySelectorAll('.rv,.ph,.map-frame').forEach(function(el){io.observe(el)});
   }else{
     document.querySelectorAll('.ph,.step,.map-frame').forEach(function(el){el.classList.add('in')});
+    document.querySelectorAll('.tf-step').forEach(function(el){el.classList.add('pass')});
   }
 
   /* ヘッダー・固定ボタン・写真のゆるい視差 */
-  var phs=anim?[].slice.call(document.querySelectorAll('.ph')):[],tick=false,baSec=document.getElementById('results');
+  var phs=anim?[].slice.call(document.querySelectorAll('.ph')):[],tick=false,baSec=document.getElementById('results'),tf=document.getElementById('tf'),tfSteps=tf?[].slice.call(tf.querySelectorAll('.tf-step')):[];
   function onScroll(){
     tick=false;
     var y=window.scrollY,vh=window.innerHeight,hh=hero.offsetHeight;
@@ -887,10 +1036,50 @@ document.querySelectorAll('.ptabs button').forEach(b=>b.addEventListener('click'
       var t=((r.top+r.height/2)-vh/2)/vh;
       el.style.setProperty('--py',(t*-r.height*.06).toFixed(1)+'px');
     });
+    /* 体験当日の流れ: 画面の6割の高さまで、左の線を伸ばす */
+    if(anim&&tf){
+      var tr=tf.getBoundingClientRect(),line=vh*.6;
+      tf.style.setProperty('--cp',Math.max(0,Math.min(1,(line-tr.top-22)/(tr.height-44))).toFixed(4));
+      tfSteps.forEach(function(l){var n=l.querySelector('.tf-n').getBoundingClientRect();l.classList.toggle('pass',n.top+n.height/2<line)});
+    }
   }
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
   window.addEventListener('resize',onScroll);
   onScroll();
+
+  /* 鍛えたい部位: 選んだ部位を人体図に点け、説明を切り替える */
+  var PICK={
+    'omakase':{t:'おまかせ',p:'決めていなくても大丈夫。ヒアリングの内容とその日の体調を見て、トレーナーがメニューを組みます。',lbl:'メニューの決め方',l:['目的','運動経験','その日の体調'],on:['shoulder','chest','back','arm','waist','hip','thigh']},
+    'shoulder-chest':{t:'肩・胸',p:'肩まわりと胸を中心に鍛えます。',l:['ショルダープレス','ダンベルプレス','サイドレイズ'],on:['shoulder','chest']},
+    'back':{t:'背中',p:'背中の大きな筋肉を中心に鍛えます。',l:['ラットプルダウン','ローイング','デッドリフト'],on:['back']},
+    'arm':{t:'二の腕',p:'腕の裏側を中心に、腕まわりを鍛えます。',l:['プレスダウン','キックバック','ダンベルカール'],on:['arm']},
+    'waist':{t:'ウエスト',p:'お腹まわりと体幹を鍛えます。',l:['プランク','クランチ','ツイスト'],on:['waist']},
+    'hip':{t:'お尻・ふともも',p:'下半身の大きな筋肉を鍛えます。',l:['スクワット','ヒップスラスト','レッグプレス'],on:['hip','thigh']},
+    'posture':{t:'姿勢改善',p:'背中・お腹・お尻を、バランスよく鍛えます。',l:['ローイング','プランク','ヒップリフト'],on:['back','waist','hip']},
+    'all':{t:'全身',p:'上半身・下半身・体幹を、まんべんなく鍛えます。',l:['スクワット','プレス','ローイング'],on:['shoulder','chest','back','arm','waist','hip','thigh']}
+  };
+  var pick=document.getElementById('pick');
+  if(pick){
+    var opts=[].slice.call(pick.querySelectorAll('.opt')),segs=[].slice.call(pick.querySelectorAll('.seg')),ptxt=document.getElementById('pick-txt');
+    function choose(k,write){
+      var d=PICK[k];if(!d)return;
+      opts.forEach(function(o){var on=o.dataset.k===k;o.classList.toggle('on',on);o.setAttribute('aria-pressed',on)});
+      segs.forEach(function(g){g.classList.toggle('on',d.on.indexOf(g.dataset.p)>=0)});
+      if(!write)return;
+      ptxt.innerHTML='';
+      var h=document.createElement('h3');h.textContent=d.t;
+      var p=document.createElement('p');p.textContent=d.p;
+      var lb=document.createElement('div');lb.className='lbl';lb.textContent=d.lbl||'メニュー例';
+      var ul=document.createElement('ul');d.l.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
+      [h,p,lb,ul].forEach(function(e){ptxt.appendChild(e)});
+      ptxt.classList.remove('swap');void ptxt.offsetWidth;ptxt.classList.add('swap');
+    }
+    opts.forEach(function(o){o.addEventListener('click',function(){choose(o.dataset.k,true)})});
+    /* 画面に入ったときに、人体図を上から順に点ける */
+    if(anim&&'IntersectionObserver' in window){
+      new IntersectionObserver(function(es,ob){if(es[0].isIntersecting){ob.disconnect();choose('omakase',false)}},{threshold:.35}).observe(pick);
+    }else choose('omakase',false);
+  }
 
   /* 地図: ふだんは自前の地図。ボタンを押したときだけGoogleの航空写真を読み込む */
   var sw=document.getElementById('map-sw');
