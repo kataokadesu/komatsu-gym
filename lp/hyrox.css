@@ -89,6 +89,7 @@ html.js.go .fx{opacity:1;transform:none;transition:opacity .9s ease,transform .9
 .subhero .tabs{margin-top:44px}
 .tabs .wrap,.subhero .tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.3)}
 .tabs a{display:block;text-decoration:none;padding:18px 16px 20px 0;border-top:3px solid transparent;margin-top:-2px;color:#a1a1aa;transition:color .25s ease,border-color .25s ease}
+.tabs a i{display:block;font-style:normal;font-family:var(--serif);font-weight:600;font-size:13px;line-height:1.2;letter-spacing:.1em;margin-bottom:2px}
 .tabs a b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(15px,2vw,20px);letter-spacing:.06em;line-height:1.5;color:inherit}
 .tabs a small{display:block;font-size:12px;letter-spacing:.04em;line-height:1.5}
 .tabs a[aria-current]{color:var(--paper);border-top-color:var(--paper)}
@@ -302,7 +303,21 @@ section.dark .col p{color:#d4d4d8}
   .jp>div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}
 }
 
-/* つづきを読む: ほかの2ページへ */
+/* 次に読む: 読む順（1→2→3）の次のページを、1つだけ大きく出す */
+.nextbig{display:grid;grid-template-columns:1fr auto;column-gap:32px;align-items:end;text-decoration:none;background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);border-radius:18px;padding:30px 36px 32px;transition:background .25s ease,color .25s ease}
+.nextbig small{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.2em;color:#a1a1aa}
+.nextbig small i{font-style:normal;font-family:var(--serif);font-size:14px;letter-spacing:.1em;margin-left:14px}
+.nextbig b{grid-column:1;font-family:var(--serif);font-weight:600;font-size:clamp(26px,4.2vw,44px);letter-spacing:.07em;line-height:1.45;margin-top:6px}
+.nextbig span{grid-column:1;font-size:14.5px;color:#d4d4d8;margin-top:6px;max-width:34em}
+.nextbig u{grid-column:2;grid-row:2/4;align-self:end;white-space:nowrap;font-size:14px;font-weight:700;letter-spacing:.06em;text-decoration:none;background:var(--paper);color:var(--ink);border-radius:11px;padding:14px 24px}
+@media(hover:hover){.nextbig:hover{background:var(--paper);color:var(--ink)}.nextbig:hover span{color:#3f3f46}.nextbig:hover u{background:var(--ink);color:var(--paper)}}
+.nextsub{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:18px}
+@media(max-width:700px){
+  .nextbig{grid-template-columns:1fr;padding:24px 22px 24px}
+  .nextbig u{grid-column:1;grid-row:auto;justify-self:stretch;text-align:center;margin-top:20px}
+}
+
+/* （旧）ほかの2ページへの並列リンク */
 .next{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
 .next a{display:block;text-decoration:none;border-top:2px solid var(--ink);padding:20px 0 6px}
 .next small{display:block;font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--muted)}

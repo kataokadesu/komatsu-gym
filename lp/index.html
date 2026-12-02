@@ -219,6 +219,27 @@
     .ba>.dark-note{grid-row:auto}
   }
 
+  /* HYROXの入口: どんな競技かをひとことで言い、3ページへ読む順に案内する */
+  .hx{display:grid;grid-template-columns:5fr 6fr;column-gap:64px;align-items:start}
+  .hx-eq{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.6vw,52px);line-height:1.25;letter-spacing:.03em}
+  .hx-eq i{font-style:normal;font-size:.48em;margin-left:3px;letter-spacing:.06em}
+  .hx-eq span{font-size:.8em;font-weight:400}
+  .hx-lead p.txt{font-size:15.5px;line-height:2;color:#3f3f46;margin:16px 0 26px;max-width:26em}
+  .hx-links{list-style:none;counter-reset:hx;border-top:2px solid var(--ink)}
+  .hx-links li{counter-increment:hx;border-bottom:1px solid var(--line)}
+  .hx-links a{display:grid;grid-template-columns:46px 1fr auto;column-gap:10px;align-items:center;text-decoration:none;padding:20px 4px 20px 0;transition:padding .25s ease}
+  .hx-links a::before{content:counter(hx);font-family:var(--serif);font-weight:600;font-size:34px;line-height:1}
+  .hx-links b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.4vw,25px);letter-spacing:.06em;line-height:1.5}
+  .hx-links span{display:block;font-size:13.5px;color:#3f3f46}
+  .hx-links u{font-size:13px;font-weight:700;letter-spacing:.06em;text-underline-offset:6px;white-space:nowrap}
+  @media(hover:hover){.hx-links a:hover{padding-left:10px}.hx-links a:hover u{text-decoration-thickness:2px}}
+  .facts a{text-decoration:none}
+  .facts a small{text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:820px){
+    .hx{grid-template-columns:1fr;row-gap:36px}
+    .hx-lead .btn{width:100%}
+  }
+
   /* 指導風景: 大きい1枚と、右に2枚。写真はイメージ（お客さん役は実在の会員さまではない） */
   .scenes{display:grid;grid-template-columns:7fr 5fr;column-gap:24px;align-items:start}
   .scene-main{grid-column:1;grid-row:1}
@@ -535,7 +556,7 @@
       <a href="#results">実績</a>
       <a href="#feature">特徴</a>
       <a href="#gym">店内</a>
-      <a href="hyrox.html">HYROX</a>
+      <a href="#hyrox">HYROX</a>
       <a href="#price">料金</a>
       <a href="#flow">ご利用の流れ</a>
       <a href="#faq">よくある質問</a>
@@ -554,7 +575,7 @@
       <dl class="facts fx">
         <div><dt>場所</dt><dd>大阪・堺<small>深井駅から徒歩8分</small></dd></div>
         <div><dt>形式</dt><dd>完全予約制<small>マンツーマン・ペア</small></dd></div>
-        <div><dt>認定</dt><dd>HYROX<small>公式認定ジム</small></dd></div>
+        <div><dt>認定</dt><dd><a href="hyrox.html">HYROX<small>公式認定ジム・HYROXとは</small></a></dd></div>
       </dl>
       <div class="hero-cta fx" style="--i:1">
         <a class="btn solid" href="https://kataokadesu.github.io/komatsu-gym/?taiken">はじめての方はこちら</a>
@@ -710,6 +731,28 @@
           <figure class="ph" style="--d:2"><img src="photos/gym-2f-3.jpg" width="1200" height="900" loading="lazy" alt="2階のトレッドミルとローイングマシン"></figure>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- HYROXの入口 -->
+<section id="hyrox">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="nr">競技</div>
+      <h2><span class="nb">HYROXって、</span><span class="nb">どんな競技？</span></h2>
+    </div>
+    <div class="hx">
+      <div class="hx-lead">
+        <p class="hx-eq"><b>1km<i>×</i>8<i>本</i></b><span aria-hidden="true">＋</span><b>8<i>種目</i></b></p>
+        <p class="txt">1km走って、筋トレを1種目。これを8回くり返してタイムを競う、屋内のレースです。きん肉こまつは、HYROXの公式認定ジムです。</p>
+        <a class="btn solid" href="hyrox.html">HYROXとは を読む</a>
+      </div>
+      <ol class="hx-links">
+        <li><a href="hyrox.html"><div><b>HYROXとは</b><span>どんな競技か、まず全体像から</span></div><u>読む</u></a></li>
+        <li><a href="hyrox-stations.html"><div><b>8種目を知る</b><span>それぞれの動きと、主に使う部位</span></div><u>読む</u></a></li>
+        <li><a href="hyrox-entry.html"><div><b>部門と出場まで</b><span>誰と出るか、出場の条件と流れ</span></div><u>読む</u></a></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -1001,7 +1044,7 @@ document.querySelectorAll('.ptabs button').forEach(b=>b.addEventListener('click'
 
   /* スクロールで現れる要素。兄弟の中の順番で少しずつ遅らせる */
   if(anim&&'IntersectionObserver' in window){
-    var groups=['.sec-head','.worry','.answer','.feature','.goal-label','.goal','.dark-note','.trial','.ptabs','.ptable','.conds','.step','.app li','.phone','.faq details','.info dl','.mapbox','.cta .wrap>*','.ftxt>.rv','.intro-big','.intro-body p','.scap','.scene-lead','.scene-note','.pick-txt','.pick-note','.tf-head','.tf-step','.tf-end'];
+    var groups=['.sec-head','.worry','.answer','.feature','.goal-label','.goal','.dark-note','.trial','.ptabs','.ptable','.conds','.step','.app li','.phone','.faq details','.info dl','.mapbox','.cta .wrap>*','.ftxt>.rv','.intro-big','.intro-body p','.scap','.scene-lead','.scene-note','.pick-txt','.pick-note','.tf-head','.tf-step','.tf-end','.hx-lead>*','.hx-links li'];
     document.querySelectorAll(groups.join(',')).forEach(function(el){
       if(el.closest('.ba')&&!el.classList.contains('sec-head'))return;
       el.classList.add('rv');
