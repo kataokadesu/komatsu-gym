@@ -4718,7 +4718,8 @@ async function handlePhotoPick(e){
     }
     let fname;
     if(key==='progress'||key==='chart'){
-      const d=new Date().toISOString().slice(0,10);
+      /* 日付は端末の時刻（日本時間）で付ける。toISOString は世界標準時なので朝9時前だと前日になる */
+      const d=fmtDate(new Date());
       fname=`${key}_${d}_${Date.now()}.jpg`;
     }else{
       fname=`${key}.jpg`; // 靴・顔は固定名で上書き
